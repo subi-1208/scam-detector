@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>청년 해외취업사기</title>
+    <style>
+      :root {
+        --ink: #111827;
+        --muted: #4b5563;
+        --line: #dbe1ea;
+        --paper: #f2f4f7;
+        --yellow: #ffd43d;
+        --green: #a8f0c8;
+        --red: #e53935;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+        font-weight: 800;
+      }
+
+      button,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .site-nav {
+        position: fixed;
+        z-index: 50;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px clamp(24px, 4vw, 88px);
+        color: #fff;
+        pointer-events: none;
+      }
+
+      .brand,
+      .nav-links {
+        pointer-events: auto;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        font-size: 1.02rem;
+        font-weight: 950;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 24px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 950;
+        opacity: 0.9;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 110px 24px 64px;
+        color: #fff;
+        text-align: center;
+        background:
+          linear-gradient(180deg, rgba(12, 17, 26, 0.28), rgba(12, 17, 26, 0.96)),
+          url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80");
+        background-position: center;
+        background-size: cover;
+      }
+
+      .hero-inner {
+        width: min(1200px, 100%);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(4.6rem, 10vw, 11.5rem);
+        font-weight: 1000;
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      .hero p {
+        width: min(900px, 100%);
+        margin: 36px auto 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: clamp(1.15rem, 2vw, 1.65rem);
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 42px;
+      }
+
+      .pill-button {
+        display: inline-flex;
+        min-height: 64px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 30px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 1.15rem;
+        font-weight: 1000;
+      }
+
+      .pill-button.primary {
+        color: var(--ink);
+        background: #fff;
+      }
+
+      .pill-button.ghost {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .scroll-hint {
+        margin-top: 94px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 1rem;
+        font-weight: 950;
+      }
+
+      .quiz-section {
+        min-height: 100vh;
+        padding: 86px clamp(20px, 5vw, 96px);
+        background: var(--paper);
+      }
+
+      .quiz-heading {
+        width: min(1180px, 100%);
+        margin: 0 auto 28px;
+      }
+
+      .quiz-heading h2 {
+        max-width: 900px;
+        margin: 0;
+        font-size: clamp(3rem, 5.8vw, 6rem);
+        font-weight: 1000;
+        line-height: 0.98;
+      }
+
+      .quiz-heading p {
+        max-width: 620px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .game-start {
+        width: min(720px, 100%);
+        margin: 28px auto 0;
+        padding: 48px;
+        border: 1px solid #cfd6df;
+        border-radius: 28px;
+        background: #fff;
+      }
+
+      .game-start h3 {
+        margin: 0;
+        font-size: clamp(2.2rem, 4vw, 4.2rem);
+        line-height: 1.05;
+      }
+
+      .game-start p {
+        margin: 10px 0 26px;
+        color: #334155;
+      }
+
+      .setup-field {
+        display: grid;
+        gap: 10px;
+        margin: 28px 0 32px;
+      }
+
+      .setup-field label {
+        font-size: 1rem;
+      }
+
+      .setup-field select {
+        width: 100%;
+        min-height: 50px;
+        padding: 0 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        background: #fff;
+        font-weight: 900;
+      }
+
+      .start-quiz-button {
+        width: 100%;
+        min-height: 54px;
+        border: 0;
+        border-radius: 999px;
+        color: var(--ink);
+        background: var(--yellow);
+        font-weight: 1000;
+      }
+
+      .quiz-stage {
+        display: grid;
+        grid-template-columns: minmax(330px, 520px) minmax(360px, 1fr);
+        gap: clamp(30px, 5vw, 92px);
+        align-items: center;
+        width: min(1180px, 100%);
+        margin: 0 auto;
+      }
+
+      .phone-column {
+        display: grid;
+        gap: 28px;
+      }
+
+      .phone-frame {
+        width: min(430px, 100%);
+        margin: 0 auto;
+        padding: 12px;
+        border-radius: 42px;
+        background: #111;
+        box-shadow: 0 28px 70px rgba(17, 24, 39, 0.24);
+      }
+
+      .phone-screen {
+        overflow: hidden;
+        min-height: 640px;
+        border-radius: 32px;
+        background: linear-gradient(180deg, #f7f8fa, #eef1f5);
+      }
+
+      .phone-status {
+        display: flex;
+        height: 42px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 22px;
+        background: #fff;
+        font-size: 0.72rem;
+        font-weight: 1000;
+      }
+
+      .notch {
+        width: 86px;
+        height: 22px;
+        margin: -32px auto 10px;
+        border-radius: 999px;
+        background: #111;
+      }
+
+      .message-header {
+        display: grid;
+        place-items: center;
+        gap: 8px;
+        padding: 18px 12px 22px;
+        border-bottom: 1px solid #e5e7eb;
+        background: #fff;
+        text-align: center;
+      }
+
+      .avatar {
+        display: grid;
+        width: 56px;
+        height: 56px;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: #4b5563;
+        font-size: 1.45rem;
+        font-weight: 1000;
+      }
+
+      .message-header strong {
+        font-size: 1rem;
+      }
+
+      .message-header span:last-child {
+        color: #64748b;
+        font-size: 0.8rem;
+      }
+
+      .message-list {
+        display: grid;
+        align-content: start;
+        gap: 10px;
+        min-height: 464px;
+        padding: 18px 14px;
+      }
+
+      .bubble {
+        width: fit-content;
+        max-width: 90%;
+        padding: 12px 14px;
+        border-radius: 17px;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+
+      .bubble.me {
+        justify-self: end;
+        background: var(--green);
+      }
+
+      .choice-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .choice-button {
+        min-height: 72px;
+        border: 1.8px solid var(--ink);
+        border-radius: 16px;
+        color: var(--ink);
+        background: #fff;
+        font-size: 1.05rem;
+        font-weight: 1000;
+      }
+
+      .choice-button.selected {
+        color: #fff;
+        background: var(--ink);
+      }
+
+      .choice-button.correct-selected {
+        color: #166534;
+        border-color: #22c55e;
+        background: #f0fdf4;
+      }
+
+      .choice-button.wrong-selected {
+        color: #b91c1c;
+        border-color: #ef4444;
+        background: #fef2f2;
+      }
+
+      .quiz-panel {
+        display: grid;
+        gap: 18px;
+      }
+
+      .round-line {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 0.9rem;
+        font-weight: 1000;
+      }
+
+      .progress-track {
+        overflow: hidden;
+        flex: 1;
+        height: 7px;
+        border-radius: 999px;
+        background: #dbe3ee;
+      }
+
+      .progress-track span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--ink);
+      }
+
+      .quiz-panel h3 {
+        margin: 0;
+        font-size: clamp(2.8rem, 5vw, 4.25rem);
+        font-weight: 1000;
+        line-height: 1;
+      }
+
+      .quiz-panel > p {
+        margin: -6px 0 10px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .feedback {
+        max-width: 560px;
+        padding: 20px;
+        border: 1px solid #86efac;
+        border-radius: 14px;
+        background: #f0fdf4;
+      }
+
+      .feedback.wrong {
+        border-color: #fecaca;
+        background: #fef2f2;
+      }
+
+      .feedback h4,
+      .feedback p {
+        margin: 0;
+      }
+
+      .feedback p {
+        margin-top: 10px;
+        color: #1f2937;
+        line-height: 1.65;
+      }
+
+      .next-button {
+        width: fit-content;
+        min-height: 48px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 999px;
+        color: #fff;
+        background: var(--ink);
+        font-weight: 1000;
+      }
+
+      .result-layout {
+        display: grid;
+        grid-template-columns: minmax(330px, 520px) minmax(360px, 560px);
+        gap: clamp(34px, 6vw, 90px);
+        align-items: center;
+        width: min(1180px, 100%);
+        margin: 0 auto;
+      }
+
+      .result-card {
+        padding: clamp(30px, 4vw, 48px);
+        border-radius: 18px;
+        color: #fff;
+        background: #111827;
+      }
+
+      .score-number {
+        display: block;
+        color: rgba(255, 255, 255, 0.86);
+        font-size: clamp(4.6rem, 8vw, 7rem);
+        font-weight: 1000;
+        line-height: 1;
+      }
+
+      .result-card h3 {
+        margin: 38px 0 18px;
+        font-size: clamp(2rem, 3vw, 3rem);
+        line-height: 1.1;
+      }
+
+      .result-card p {
+        color: rgba(255, 255, 255, 0.88);
+        line-height: 1.75;
+      }
+
+      .result-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 22px 0 14px;
+      }
+
+      .fact-box {
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .fact-box strong {
+        display: block;
+        color: var(--yellow);
+        font-size: clamp(2.8rem, 5vw, 4rem);
+        line-height: 1;
+      }
+
+      .fact-box span {
+        display: block;
+        margin-top: 10px;
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .source-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .source-links a {
+        min-height: 32px;
+        padding: 7px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.8rem;
+      }
+
+      .result-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 42px;
+      }
+
+      .result-actions button {
+        min-height: 48px;
+        padding: 0 20px;
+        border-radius: 999px;
+        font-weight: 1000;
+      }
+
+      .share-button {
+        border: 0;
+        color: var(--ink);
+        background: #fff;
+      }
+
+      .restart-button {
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: #fff;
+        background: transparent;
+      }
+
+      .guide {
+        padding: 90px clamp(20px, 5vw, 96px);
+        color: #fff;
+        background: #0c1017;
+      }
+
+      .guide-inner {
+        width: min(980px, 100%);
+        margin: 0 auto;
+      }
+
+      .guide h2 {
+        max-width: 680px;
+        margin: 0;
+        font-size: clamp(3rem, 6.4vw, 5.8rem);
+        font-weight: 1000;
+        line-height: 1;
+      }
+
+      .source-note {
+        max-width: 760px;
+        margin: 26px 0 32px;
+        color: rgba(255, 255, 255, 0.78);
+        line-height: 1.75;
+      }
+
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .guide-card {
+        min-height: 200px;
+        padding: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .guide-card strong {
+        display: block;
+        color: var(--yellow);
+        font-size: 1.15rem;
+        line-height: 1.4;
+      }
+
+      .guide-card p {
+        color: rgba(255, 255, 255, 0.76);
+        line-height: 1.65;
+      }
+
+      .guide-card a {
+        color: #fff;
+        font-weight: 1000;
+      }
+
+      .footer {
+        padding: 24px;
+        color: rgba(255, 255, 255, 0.64);
+        background: #0c1017;
+        text-align: center;
+      }
+
+      .is-hidden {
+        display: none !important;
+      }
+
+      @media (max-width: 940px) {
+        .quiz-stage,
+        .result-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .quiz-panel {
+          width: min(560px, 100%);
+          margin: 0 auto;
+        }
+
+        .guide-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .site-nav {
+          padding: 18px 18px;
+        }
+
+        .nav-links {
+          gap: 12px;
+          font-size: 0.88rem;
+        }
+
+        .hero h1 {
+          font-size: clamp(4rem, 20vw, 6rem);
+        }
+
+        .hero-actions,
+        .result-actions {
+          flex-direction: column;
+        }
+
+        .quiz-section {
+          padding: 78px 14px 46px;
+        }
+
+        .quiz-heading h2 {
+          font-size: clamp(2.6rem, 13vw, 4.4rem);
+        }
+
+        .game-start {
+          padding: 28px 22px;
+          border-radius: 22px;
+        }
+
+        .phone-frame {
+          max-width: 390px;
+          border-radius: 34px;
+          padding: 9px;
+        }
+
+        .phone-screen {
+          min-height: 590px;
+          border-radius: 27px;
+        }
+
+        .message-list {
+          min-height: 410px;
+        }
+
+        .choice-row {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .choice-button {
+          min-height: 62px;
+          font-size: 0.95rem;
+        }
+
+        .result-facts {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <a class="brand" href="#top"><span class="brand-mark">!</span>청년 해외취업사기</a>
+      <nav class="nav-links" aria-label="캠페인 메뉴">
+        <a href="#quiz">테스트</a>
+        <a href="#guide">주의 신호</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <h1>이 문자,<br />믿어도 될까요?</h1>
+          <p>
+            해외취업을 미끼로 한 사기는 대부분 문자 한 통에서 시작됩니다. 실제로 있을 법한 메시지를 보고,
+            사기인지 진짜 취업공고인지 직접 골라보세요.
+          </p>
+          <div class="hero-actions">
+            <a class="pill-button primary" href="#quiz" id="heroStart">게임 시작</a>
+            <a class="pill-button ghost" href="#guide">먼저 위험 신호 보기</a>
+          </div>
+          <div class="scroll-hint">START를 누르면 휴대폰 문자 판별 게임이 시작됩니다</div>
+        </div>
+      </section>
+
+      <section id="quiz" class="quiz-section" aria-label="문자 판별 테스트">
+        <div class="quiz-heading">
+          <h2>휴대폰 속 문자를 보고 선택하세요.</h2>
+          <p>문제마다 문자 대화가 바뀝니다. 아래 두 선택지 중 더 맞는 답을 고르면 바로 해설이 나옵니다.</p>
+        </div>
+
+        <div class="game-start" id="gameStart">
+          <h3>시작 전 한 가지만 선택해주세요.</h3>
+          <p>선택하지 않아도 테스트는 바로 시작할 수 있습니다.</p>
+          <div class="setup-field">
+            <label for="age">나이</label>
+            <select id="age">
+              <option>선택 안 함</option>
+              <option selected>10대</option>
+              <option>20대</option>
+              <option>30대</option>
+              <option>40대 이상</option>
+            </select>
+          </div>
+          <button class="start-quiz-button" type="button" id="startButton">START</button>
+        </div>
+
+        <div class="quiz-stage is-hidden" id="quizStage">
+          <div class="phone-column">
+            <div class="phone-frame" aria-label="휴대폰 문자 화면">
+              <div class="phone-screen">
+                <div class="phone-status">
+                  <span>9:42</span>
+                  <span>LTE 82%</span>
+                </div>
+                <div class="notch"></div>
+                <div class="message-header">
+                  <div class="avatar" id="avatar">S</div>
+                  <strong id="sender">시아누크빌 사무실</strong>
+                  <span id="tag">월 인센티브 5만불</span>
+                </div>
+                <div class="message-list" id="messageList"></div>
+              </div>
+            </div>
+            <div class="choice-row" id="choiceRow">
+              <button class="choice-button" type="button" data-answer="scam">사기예요</button>
+              <button class="choice-button" type="button" data-answer="safe">진짜 공고예요</button>
+            </div>
+          </div>
+
+          <div class="quiz-panel" id="quizPanel">
+            <div class="round-line">
+              <span id="roundLabel">문제 1 / 8</span>
+              <div class="progress-track"><span id="progressBar"></span></div>
+            </div>
+            <h3>이건 사기일까요?</h3>
+            <p>문자 속 조건, 연락 방식, 돈이나 개인정보 요구를 함께 살펴보세요.</p>
+            <div class="feedback is-hidden" id="feedback">
+              <h4 id="feedbackTitle">정답입니다</h4>
+              <p id="feedbackText"></p>
+            </div>
+            <button class="next-button is-hidden" type="button" id="nextButton">다음 문제</button>
+          </div>
+        </div>
+
+        <div class="result-layout is-hidden" id="resultStage">
+          <div class="phone-frame" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-status">
+                <span>9:42</span>
+                <span>LTE 82%</span>
+              </div>
+              <div class="notch"></div>
+              <div class="message-header">
+                <div class="avatar" id="resultAvatar">S</div>
+                <strong id="resultSender">시아누크빌 사무실</strong>
+                <span id="resultTag">월 인센티브 5만불</span>
+              </div>
+              <div class="message-list" id="resultMessages"></div>
+            </div>
+          </div>
+
+          <article class="result-card">
+            <span class="score-number" id="scoreNumber">0/8</span>
+            <h3>출국 전 멈춤 신호를 꼭 기억하세요.</h3>
+            <p>
+              사기 문자는 급하게 결정하게 만들고, 가족·지인과의 확인을 막고, 현지 도착 뒤 여권과 휴대폰을
+              통제하는 방식으로 이어질 수 있습니다. 지원 전에는 반드시 주변 사람과 공공기관에 내용을 공유하세요.
+            </p>
+            <div class="result-facts">
+              <div class="fact-box">
+                <strong>60명</strong>
+                <span>2025년 10월 보도 기준, 캄보디아 단속 이후 한국인 약 60명이 현지에 구금된 것으로 보도</span>
+              </div>
+              <div class="fact-box">
+                <strong>80명</strong>
+                <span>같은 보도에서 한국인 최소 80명이 소재 미확인 상태로 언급</span>
+              </div>
+            </div>
+            <p>
+              이 숫자는 “허술해 보이는 해외취업 문자”가 단순한 장난이 아니라 실제 납치·감금·강제 범죄 가담으로
+              이어질 수 있음을 보여줍니다. 외교부 공관 공지는 SNS 고수익 해외취업 제안, 여권·휴대폰 압수,
+              외부 연락 통제, 보이스피싱·도박 사이트 운영 강요 사례를 경고했습니다.
+            </p>
+            <div class="source-links">
+              <a href="https://www.theguardian.com/world/2025/oct/16/south-korea-bans-travel-to-parts-of-cambodia-amid-deepening-scam-crisis-that-has-left-80-missing" target="_blank" rel="noreferrer">2025 피해 규모 보도</a>
+              <a href="https://www.worldjob.or.kr/" target="_blank" rel="noreferrer">월드잡플러스</a>
+              <a href="https://www.mofa.go.kr/ph-ko/brd/m_27094/view.do?seq=1346302" target="_blank" rel="noreferrer">외교부 예방 공지</a>
+              <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18462" target="_blank" rel="noreferrer">고용노동부 자료</a>
+            </div>
+            <div class="result-actions">
+              <button class="share-button" type="button" id="shareButton">결과 공유</button>
+              <button class="restart-button" type="button" id="restartButton">다시 풀기</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="guide" class="guide" aria-label="주의 신호">
+        <div class="guide-inner">
+          <h2>실제 해외취업 사기에서 반복된 신호입니다.</h2>
+          <p class="source-note">
+            외교부 공관 공지와 고용노동부 보도자료를 바탕으로 정리했습니다. 단순히 “수상하다”가 아니라,
+            실제 피해 예방 안내에 반복해서 등장한 조건들입니다.
+          </p>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <strong>1. SNS에서 고수익을 보장한다</strong>
+              <p>
+                외교부는 SNS에 “월 400만원 이상 수입 보장”, “비자 및 항공권 지원” 같은 조건을 내세우는
+                해외취업 유인 사기를 주의하라고 안내했습니다.
+              </p>
+              <a href="https://www.mofa.go.kr/ph-ko/brd/m_27094/view.do?seq=1346302" target="_blank" rel="noreferrer">외교부 공지 보기</a>
+            </article>
+            <article class="guide-card">
+              <strong>2. 여권·휴대폰을 맡기라고 한다</strong>
+              <p>
+                피해 사례에서는 현지 도착 직후 여권과 휴대폰을 빼앗고, 감금해 외부 연락을 차단하는 방식이
+                언급됩니다. 신분증·여권 제출 요구는 즉시 거절해야 합니다.
+              </p>
+              <a href="https://www.mofa.go.kr/ph-ko/brd/m_27094/view.do?seq=1346302" target="_blank" rel="noreferrer">예방 수칙 확인</a>
+            </article>
+            <article class="guide-card">
+              <strong>3. 검증되지 않은 공고가 범죄 통로가 된다</strong>
+              <p>
+                고용노동부는 캄보디아 등 해외취업 사기·피해 사건을 계기로 허위·과장 구인공고 관리와
+                채용플랫폼 모니터링 강화를 논의했습니다.
+              </p>
+              <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18462" target="_blank" rel="noreferrer">고용노동부 자료 보기</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      교육 목적의 캠페인 프로토타입입니다. 실제 지원 전에는 회사와 계약 조건을 공식 경로로 반드시 확인하세요.
+    </footer>
+
+    <script>
+      const questions = [
+        {
+          id: "scam-sihanoukville-compound",
+          sender: "시아누크빌 사무실",
+          tag: "월 인센티브 5만불",
+          avatar: "S",
+          answer: "scam",
+          messages: [
+            ["them", "캄보디아 해외 취업 사무실 인력 모집. 회사에서 직접 구합니다. 에이전시 연락 오면 차단합니다."],
+            ["them", "숙소비, 밥값, DB비용 등등 공제 비용 X. 시아누크빌 최대 단지, 인원 5,000명."],
+            ["them", "기본 월 급여 2,000불. 월 인센티브 3,000불~50,000불."],
+            ["them", "1인 1실 제공 가능, 하루 5끼 뷔페식 식사, 헬스장·카지노·병원·치과·레스토랑·술집·카페·당구장."],
+            ["them", "여자친구와 같은 방 사용 가능, 친구 동반 가능, 비즈니스 비자 1년 제공. 오시면 생활비 드립니다."],
+          ],
+          reason:
+            "첨부 원문의 시아누크빌 단지, 5,000명, 월 인센티브 5만불, 카지노·술집·생활비 제공 문구를 반영했습니다. 정상 채용공고라기보다 생활 편의와 돈으로 유인하는 문구입니다.",
+        },
+        {
+          id: "scam-high-profit-tm",
+          sender: "고수익 해외 TM",
+          tag: "베트남 호치민",
+          avatar: "T",
+          answer: "scam",
+          messages: [
+            ["them", "고수익알바, 해외TM, 해외티엠 모집합니다."],
+            ["them", "저희는 해외에서 TM 업무를 함께할 성실한 인재를 모집하고 있습니다. 특별한 경력이 없어도 가능합니다."],
+            ["them", "주급 300~800만 원, 성과에 따라 추가 인센티브 제공. 남녀 무관 20~40세, 커플·친구 동반 지원 가능합니다."],
+            ["them", "숙소 무료 제공, 숙식 무료 제공, 안전 최우선 보장. 근무지역은 베트남 호치민입니다."],
+            ["me", "회사명과 공고 링크, 근로계약서 먼저 볼 수 있을까요?"],
+            ["them", "자세한 건 연락 주시면 안내드리겠습니다. 텔레그램으로 문의 주세요."],
+          ],
+          reason:
+            "첨부 원문과 거의 같은 구조입니다. 해외 TM, 주급 300~800만 원, 숙식 무료, 친구 동반 가능처럼 혜택을 크게 내세우지만 회사명·계약서·공식 연락처가 없습니다.",
+        },
+        {
+          id: "scam-passport-control",
+          sender: "현지 담당자",
+          tag: "여권·휴대폰 통제",
+          avatar: "C",
+          answer: "scam",
+          messages: [
+            ["me", "그럼 근무계약서 같은 건 시아누크빌 가서 쓰면 되나요?"],
+            ["them", "네 맞습니다. 도착해서 작성하면 됩니다. 공항 도착하면 회사 차량이 픽업합니다."],
+            ["them", "처음 교육 기간에는 안전상 여권과 휴대폰을 회사에서 보관합니다."],
+            ["me", "가족에게 숙소 위치를 알려줘도 될까요? 요새 좀 위험하지 않나 걱정돼서요."],
+            ["them", "괜히 걱정만 커집니다. 회사 가면 됩니다. 위치 공유는 보안상 안 됩니다."],
+          ],
+          reason:
+            "첨부 대화처럼 계약서를 현지에서 쓰자고 넘기고, 여권·휴대폰 보관과 위치 공유 금지를 말합니다. 외교부는 도착 직후 여권·휴대폰 압수와 외부 연락 통제 사례를 경고했습니다.",
+        },
+        {
+          id: "safe-vietnam-hr",
+          sender: "베트남 법인 인사팀",
+          tag: "확인 가능한 공고",
+          avatar: "R",
+          answer: "safe",
+          messages: [
+            ["them", "근무지는 베트남 호치민 지사이며, 법인 등록증과 사무실 주소를 확인하실 수 있습니다."],
+            ["them", "업무는 한국어 고객 상담이며, 급여·근무시간·휴일은 근로계약서에 원화와 현지 통화로 함께 표기됩니다."],
+            ["them", "여권 원본은 본인이 보관합니다. 사본 제출은 채용 확정 후 회사 보안 시스템에서만 진행됩니다."],
+            ["them", "면접 전 회사 홈페이지, 공고 링크, 담당자 회사 이메일을 보내드립니다."],
+          ],
+          reason:
+            "외교부 예방 안내처럼 신뢰 가능한 경로, 회사명, 사업자·법인 정보, 구체적 근무조건을 확인할 수 있어야 합니다. 여권 원본을 회사가 보관하지 않는다는 점도 정상 절차에 가깝습니다.",
+        },
+        {
+          id: "scam-urgent-departure",
+          sender: "긴급 채용 상담",
+          tag: "오늘 출국",
+          avatar: "!",
+          answer: "scam",
+          messages: [
+            ["them", "오늘 결정하면 바로 출국 가능합니다. 항공권과 비자는 저희가 처리합니다."],
+            ["them", "다만 자리 확보비 30만 원은 지금 개인 계좌로 먼저 보내야 합니다."],
+            ["them", "가족에게 말하면 걱정만 커집니다. 조용히 준비하는 게 좋습니다."],
+            ["me", "최소 얼마를 준비해야 하고, 어느 나라로 출국하나요?"],
+            ["them", "동남아 태국쪽입니다. 자세한 국가는 확정 후 알려드립니다."],
+          ],
+          reason:
+            "빠른 출국, 개인 계좌 선입금, 가족에게 말하지 말라는 고립 유도가 함께 등장합니다. 정상 채용은 지원자를 서두르게 하거나 주변 확인을 막지 않습니다.",
+        },
+        {
+          id: "safe-worldjob-official-process",
+          sender: "월드잡 공고 담당자",
+          tag: "공식 채용 절차",
+          avatar: "H",
+          answer: "safe",
+          messages: [
+            ["them", "안녕하세요. 월드잡플러스에 등록된 해외 고객지원 채용공고 담당자입니다."],
+            ["them", "회사명, 현지 법인 주소, 채용공고 번호, 담당자 회사 이메일을 먼저 보내드립니다."],
+            ["them", "면접은 화상으로 진행되며, 합격 후 근로계약서 초안을 검토하고 비자 절차를 공식 안내합니다."],
+            ["them", "계약 전 보증금, 자리 확보비, 개인 계좌 입금은 요구하지 않습니다."],
+          ],
+          reason:
+            "공식 해외취업 공고는 회사명, 소재지, 담당자 공식 연락처, 계약서와 비자 절차를 확인할 수 있어야 합니다. 월드잡플러스 같은 공식 채용 경로에서 공고번호와 회사를 별도 확인해야 합니다.",
+        },
+        {
+          id: "scam-departure-specialist",
+          sender: "출국장 전문",
+          tag: "선장대 없음",
+          avatar: "8",
+          answer: "scam",
+          messages: [
+            ["them", "출국장 전문. 남들처럼 못 지킬 약속 하지 않습니다. 정산 확실하게 나갑니다."],
+            ["them", "선장대 없습니다. 애초에 있다는 곳은 사기입니다. 강요 안 합니다. 선택은 본인이 하는 겁니다."],
+            ["them", "모든 경비 지원해드립니다."],
+            ["them", "개인 700~1200 / 법인 2500~4000 + 요율 1.5% / 코인 1500 + 요율 2%"],
+          ],
+          reason:
+            "실제 캡처에 있는 ‘출국장’, ‘선장대’, ‘개인·법인·코인’, ‘요율’ 같은 표현은 일반 취업공고의 급여 체계가 아닙니다. 범죄 수익 배분처럼 보이는 문구입니다.",
+        },
+        {
+          id: "scam-phnom-penh-tm",
+          sender: "본사 해외 TM",
+          tag: "캄보디아 프놈펜",
+          avatar: "B",
+          answer: "scam",
+          messages: [
+            ["them", "본사 해외 TM 구인. 캄보디아 사무실 확장으로 사장 직속 팀장이 직접 구인합니다. 에이전시 아닙니다."],
+            ["them", "업무: TM 전화. 초보 가능. 지역: 캄보디아 프놈펜 단지."],
+            ["them", "근무: 평일 07시~15시, 주말·공휴일 휴무. 급여는 주급 테더 정산, 평균 한화 월 900 이상입니다."],
+            ["them", "지원 자격: 기본적인 인성과 노력, 금전적으로 간절하신 분, 개인 보안 유지 가능하신 분."],
+            ["me", "법인명과 주소, 공식 이메일로 확인 가능할까요?"],
+            ["them", "보안 때문에 확정자에게만 공유합니다."],
+          ],
+          reason:
+            "원본의 ‘사장 직속’, ‘에이전시 X’, ‘주급 테더 정산’, ‘개인 보안 유지’ 표현을 반영했습니다. 정상 공고라면 법인명, 주소, 계약 조건을 보안이라는 이유로 숨기지 않습니다.",
+        },
+      ];
+
+      const state = {
+        questions: [],
+        answers: [],
+        current: 0,
+        score: 0,
+        touchStartX: 0,
+        touchStartY: 0,
+      };
+
+      const gameStart = document.querySelector("#gameStart");
+      const startButton = document.querySelector("#startButton");
+      const quizStage = document.querySelector("#quizStage");
+      const resultStage = document.querySelector("#resultStage");
+      const roundLabel = document.querySelector("#roundLabel");
+      const progressBar = document.querySelector("#progressBar");
+      const avatar = document.querySelector("#avatar");
+      const sender = document.querySelector("#sender");
+      const tag = document.querySelector("#tag");
+      const messageList = document.querySelector("#messageList");
+      const choiceRow = document.querySelector("#choiceRow");
+      const feedback = document.querySelector("#feedback");
+      const feedbackTitle = document.querySelector("#feedbackTitle");
+      const feedbackText = document.querySelector("#feedbackText");
+      const nextButton = document.querySelector("#nextButton");
+      const scoreNumber = document.querySelector("#scoreNumber");
+      const resultAvatar = document.querySelector("#resultAvatar");
+      const resultSender = document.querySelector("#resultSender");
+      const resultTag = document.querySelector("#resultTag");
+      const resultMessages = document.querySelector("#resultMessages");
+      const shareButton = document.querySelector("#shareButton");
+      const restartButton = document.querySelector("#restartButton");
+
+      function shuffleQuestions(source) {
+        const shuffled = [...source];
+        for (let index = shuffled.length - 1; index > 0; index -= 1) {
+          const swapIndex = Math.floor(Math.random() * (index + 1));
+          [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+        }
+        return shuffled;
+      }
+
+      function renderMessages(target, messages) {
+        target.innerHTML = "";
+        messages.forEach(([from, text]) => {
+          const bubble = document.createElement("div");
+          bubble.className = `bubble${from === "me" ? " me" : ""}`;
+          bubble.textContent = text;
+          target.appendChild(bubble);
+        });
+      }
+
+      function currentQuestion() {
+        return state.questions[state.current];
+      }
+
+      function beginQuiz() {
+        state.questions = shuffleQuestions(questions);
+        state.answers = Array(state.questions.length).fill(null);
+        state.current = 0;
+        state.score = 0;
+        gameStart.classList.add("is-hidden");
+        resultStage.classList.add("is-hidden");
+        quizStage.classList.remove("is-hidden");
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const question = currentQuestion();
+        const selected = state.answers[state.current];
+        roundLabel.textContent = `문제 ${state.current + 1} / ${state.questions.length}`;
+        progressBar.style.width = `${((state.current + 1) / state.questions.length) * 100}%`;
+        avatar.textContent = question.avatar;
+        sender.textContent = question.sender;
+        tag.textContent = question.tag;
+        renderMessages(messageList, question.messages);
+
+        choiceRow.querySelectorAll(".choice-button").forEach((button) => {
+          const isSelected = selected === button.dataset.answer;
+          button.classList.toggle("selected", isSelected);
+          button.classList.toggle("correct-selected", isSelected && selected === question.answer);
+          button.classList.toggle("wrong-selected", isSelected && selected !== question.answer);
+          button.disabled = Boolean(selected);
+        });
+
+        if (selected) {
+          const isCorrect = selected === question.answer;
+          feedback.classList.toggle("wrong", !isCorrect);
+          feedbackTitle.textContent = isCorrect ? "정답입니다" : "아쉽지만 다시 확인해보세요";
+          feedbackText.textContent = question.reason;
+          feedback.classList.remove("is-hidden");
+          nextButton.textContent = state.current === state.questions.length - 1 ? "결과 보기" : "다음 문제";
+          nextButton.classList.remove("is-hidden");
+        } else {
+          feedback.classList.add("is-hidden");
+          nextButton.classList.add("is-hidden");
+        }
+      }
+
+      function chooseAnswer(answer) {
+        if (state.answers[state.current]) return;
+        state.answers[state.current] = answer;
+        if (answer === currentQuestion().answer) {
+          state.score += 1;
+        }
+        renderQuestion();
+      }
+
+      function nextQuestion() {
+        if (state.current >= state.questions.length - 1) {
+          renderResult();
+          return;
+        }
+        state.current += 1;
+        renderQuestion();
+      }
+
+      function previousQuestion() {
+        if (state.current <= 0) return;
+        state.current -= 1;
+        renderQuestion();
+      }
+
+      function renderResult() {
+        const lastQuestion = currentQuestion();
+        quizStage.classList.add("is-hidden");
+        resultStage.classList.remove("is-hidden");
+        scoreNumber.textContent = `${state.score}/${state.questions.length}`;
+        resultAvatar.textContent = lastQuestion.avatar;
+        resultSender.textContent = lastQuestion.sender;
+        resultTag.textContent = lastQuestion.tag;
+        renderMessages(resultMessages, lastQuestion.messages);
+      }
+
+      choiceRow.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-answer]");
+        if (!button) return;
+        chooseAnswer(button.dataset.answer);
+      });
+
+      nextButton.addEventListener("click", nextQuestion);
+      startButton.addEventListener("click", beginQuiz);
+      restartButton.addEventListener("click", beginQuiz);
+
+      shareButton.addEventListener("click", async () => {
+        const text = `청년 해외취업사기 문자 판별 테스트 ${state.score}/${state.questions.length}점`;
+        if (navigator.share) {
+          await navigator.share({ title: "청년 해외취업사기", text, url: location.href });
+          return;
+        }
+        await navigator.clipboard.writeText(`${text} ${location.href}`);
+        shareButton.textContent = "링크 복사됨";
+        setTimeout(() => {
+          shareButton.textContent = "결과 공유";
+        }, 1600);
+      });
+
+      quizStage.addEventListener("touchstart", (event) => {
+        const touch = event.changedTouches[0];
+        state.touchStartX = touch.clientX;
+        state.touchStartY = touch.clientY;
+      });
+
+      quizStage.addEventListener("touchend", (event) => {
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - state.touchStartX;
+        const deltaY = touch.clientY - state.touchStartY;
+        if (Math.abs(deltaX) < 54 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+        if (deltaX > 0) {
+          previousQuestion();
+        } else if (state.answers[state.current]) {
+          nextQuestion();
+        }
+      });
+    </script>
+  </body>
+</html>

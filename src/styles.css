@@ -19,7 +19,17 @@ body {
 }
 
 button,
+<<<<<<< ours
+<<<<<<< ours
 input {
+=======
+input,
+textarea {
+>>>>>>> theirs
+=======
+input,
+textarea {
+>>>>>>> theirs
   font: inherit;
 }
 
@@ -51,15 +61,35 @@ main {
 }
 
 .hero h1 {
+<<<<<<< ours
+<<<<<<< ours
   max-width: 940px;
   margin: 0;
   font-size: clamp(2.1rem, 4.7vw, 5.1rem);
+=======
+  max-width: 980px;
+  margin: 0;
+  font-size: clamp(2.05rem, 4.6vw, 5rem);
+>>>>>>> theirs
+=======
+  max-width: 980px;
+  margin: 0;
+  font-size: clamp(2.05rem, 4.6vw, 5rem);
+>>>>>>> theirs
   line-height: 1;
   letter-spacing: 0;
 }
 
 .hero-copy > p:last-child {
+<<<<<<< ours
+<<<<<<< ours
   max-width: 820px;
+=======
+  max-width: 850px;
+>>>>>>> theirs
+=======
+  max-width: 850px;
+>>>>>>> theirs
   margin: 22px 0 0;
   color: #f3f4f6;
   font-size: 1.08rem;
@@ -87,11 +117,56 @@ main {
 
 .dashboard {
   display: grid;
+<<<<<<< ours
+<<<<<<< ours
   grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.62fr);
+=======
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.62fr);
+>>>>>>> theirs
+=======
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.62fr);
+>>>>>>> theirs
   gap: 22px;
   padding: 28px clamp(18px, 5vw, 72px);
 }
 
+<<<<<<< ours
+<<<<<<< ours
+=======
+=======
+>>>>>>> theirs
+.main-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  gap: 10px;
+  padding: 18px clamp(18px, 5vw, 72px) 0;
+}
+
+.main-tabs button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  color: #3f3f46;
+  background: #ffffff;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.main-tabs button.active {
+  border-color: #991b1b;
+  color: #ffffff;
+  background: #991b1b;
+}
+
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
 .panel,
 .info-grid article,
 .official-links {
@@ -139,7 +214,44 @@ main {
   line-height: 1.25;
 }
 
+<<<<<<< ours
+<<<<<<< ours
 .url-form {
+=======
+=======
+>>>>>>> theirs
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mode-tabs button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  color: #3f3f46;
+  background: #ffffff;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.mode-tabs button.active {
+  border-color: #991b1b;
+  color: #ffffff;
+  background: #991b1b;
+}
+
+.analysis-form {
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
   display: grid;
   gap: 10px;
   padding: 18px;
@@ -148,7 +260,15 @@ main {
   background: #fafafa;
 }
 
+<<<<<<< ours
+<<<<<<< ours
 .url-form label {
+=======
+.analysis-form label {
+>>>>>>> theirs
+=======
+.analysis-form label {
+>>>>>>> theirs
   color: #18181b;
   font-weight: 850;
 }
@@ -159,23 +279,68 @@ main {
   gap: 10px;
 }
 
+<<<<<<< ours
+<<<<<<< ours
 .url-input-row input {
   width: 100%;
   min-height: 52px;
   padding: 0 15px;
+=======
+.url-input-row input,
+.analysis-form textarea {
+  width: 100%;
+>>>>>>> theirs
+=======
+.url-input-row input,
+.analysis-form textarea {
+  width: 100%;
+>>>>>>> theirs
   border: 1px solid #d4d4d8;
   border-radius: 8px;
   color: #18181b;
   background: #ffffff;
 }
 
+<<<<<<< ours
+<<<<<<< ours
 .url-input-row input:focus {
+=======
+=======
+>>>>>>> theirs
+.url-input-row input {
+  min-height: 52px;
+  padding: 0 15px;
+}
+
+.analysis-form textarea {
+  min-height: 180px;
+  padding: 14px 15px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.url-input-row input:focus,
+.analysis-form textarea:focus {
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
   border-color: #dc2626;
   outline: 3px solid rgba(220, 38, 38, 0.16);
 }
 
 .url-input-row button,
+<<<<<<< ours
+<<<<<<< ours
 .reset-button {
+=======
+.wide-button,
+.copy-button {
+>>>>>>> theirs
+=======
+.wide-button,
+.copy-button {
+>>>>>>> theirs
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -191,12 +356,34 @@ main {
   white-space: nowrap;
 }
 
+<<<<<<< ours
+<<<<<<< ours
 .url-input-row button:hover,
 .reset-button:hover {
   background: #b91c1c;
 }
 
 .url-input-row button:disabled {
+=======
+=======
+>>>>>>> theirs
+.wide-button,
+.copy-button {
+  width: 100%;
+}
+
+.url-input-row button:hover,
+.wide-button:hover,
+.copy-button:hover {
+  background: #b91c1c;
+}
+
+.url-input-row button:disabled,
+.wide-button:disabled {
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
   cursor: wait;
   opacity: 0.72;
 }
@@ -280,6 +467,31 @@ main {
   line-height: 1.55;
 }
 
+<<<<<<< ours
+<<<<<<< ours
+=======
+=======
+>>>>>>> theirs
+.source-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.source-meta span {
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: #fee2e2;
+  background: rgba(248, 113, 113, 0.18);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
 .source-card a {
   display: inline-flex;
   gap: 6px;
@@ -357,6 +569,22 @@ main {
   border-top: 1px solid #e4e4e7;
 }
 
+<<<<<<< ours
+<<<<<<< ours
+=======
+=======
+>>>>>>> theirs
+.combo-box {
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff7f7;
+}
+
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
 ul {
   margin: 0;
   padding-left: 18px;
@@ -373,18 +601,262 @@ li {
   color: #18181b;
 }
 
+<<<<<<< ours
+<<<<<<< ours
 .detected li span {
   display: block;
   margin-top: 4px;
+=======
+=======
+>>>>>>> theirs
+.detected li em {
+  display: inline-flex;
+  margin-top: 5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: #7f1d1d;
+  background: #fee2e2;
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 850;
+}
+
+.detected li span,
+.detected li small {
+  display: block;
+  margin-top: 5px;
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
   color: #71717a;
   font-size: 0.92rem;
 }
 
+<<<<<<< ours
+<<<<<<< ours
+=======
+=======
+>>>>>>> theirs
+.detected li small {
+  color: #3f3f46;
+}
+
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
 .detected p {
   color: #52525b;
   line-height: 1.55;
 }
 
+<<<<<<< ours
+<<<<<<< ours
+=======
+=======
+>>>>>>> theirs
+.copy-button {
+  margin-top: 18px;
+}
+
+.community-section {
+  padding: 8px clamp(18px, 5vw, 72px) 28px;
+}
+
+.community-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.community-head h2 {
+  max-width: 860px;
+  margin: 0;
+  color: #111827;
+  font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+  line-height: 1.2;
+}
+
+.community-head .eyebrow {
+  color: #b91c1c;
+}
+
+.moderation-card {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #7f1d1d;
+  background: #fff7f7;
+}
+
+.moderation-card strong {
+  font-size: 1.05rem;
+}
+
+.moderation-card span {
+  line-height: 1.55;
+}
+
+.community-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.72fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.post-form {
+  display: grid;
+  gap: 10px;
+  align-self: start;
+  padding: 22px;
+}
+
+.post-form > label {
+  color: #18181b;
+  font-weight: 850;
+}
+
+.post-form input,
+.post-form textarea {
+  width: 100%;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  color: #18181b;
+  background: #ffffff;
+}
+
+.post-form input {
+  min-height: 46px;
+  padding: 0 13px;
+}
+
+.post-form textarea {
+  min-height: 150px;
+  padding: 13px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.post-form input:focus,
+.post-form textarea:focus {
+  border-color: #dc2626;
+  outline: 3px solid rgba(220, 38, 38, 0.16);
+}
+
+.board-message {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  color: #3f3f46;
+  background: #f4f4f5;
+  line-height: 1.5;
+}
+
+.post-list {
+  display: grid;
+  gap: 14px;
+}
+
+.post-card {
+  padding: 18px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
+}
+
+.post-topline,
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.post-topline span {
+  color: #52525b;
+  font-size: 0.84rem;
+  font-weight: 850;
+}
+
+.post-topline .warning-pill,
+.post-topline .question-pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.post-topline .warning-pill {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.post-topline .question-pill {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.post-card h3 {
+  margin: 12px 0 8px;
+  color: #111827;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.post-card p {
+  margin: 0;
+  color: #3f3f46;
+  line-height: 1.6;
+}
+
+.post-card a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+  color: #991b1b;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.post-actions {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e4e4e7;
+}
+
+.post-actions small {
+  color: #71717a;
+}
+
+.post-actions button {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  color: #3f3f46;
+  background: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.post-actions button:hover {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -440,8 +912,21 @@ li {
   color: #b91c1c;
 }
 
+<<<<<<< ours
+<<<<<<< ours
 @media (max-width: 1040px) {
   .hero,
+=======
+=======
+>>>>>>> theirs
+@media (max-width: 1120px) {
+  .hero,
+  .community-head,
+  .community-grid,
+<<<<<<< ours
+>>>>>>> theirs
+=======
+>>>>>>> theirs
   .dashboard,
   .official-links {
     grid-template-columns: 1fr;
@@ -463,7 +948,19 @@ li {
 
   .url-input-row,
   .signal-grid,
+<<<<<<< ours
+<<<<<<< ours
   .info-grid {
+=======
+  .info-grid,
+  .main-tabs,
+  .mode-tabs {
+>>>>>>> theirs
+=======
+  .info-grid,
+  .main-tabs,
+  .mode-tabs {
+>>>>>>> theirs
     grid-template-columns: 1fr;
   }
 
