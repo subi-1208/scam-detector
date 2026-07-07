@@ -6,14 +6,17 @@ export default function HomePage() {
       <section className="home-hero">
         <div>
           <p className="eyeline">청년 해외취업 사기방지 캠페인</p>
-          <h1>문자 한 통을 보고, 먼저 멈춰서 확인하세요.</h1>
+          <h1>문자로 시작되는 해외취업 제안, 먼저 의심하고 확인하세요.</h1>
           <p>
-            실제 사례를 바탕으로 만든 해외취업 문자 판별 캠페인입니다.
-            휴대폰 속 메시지를 보고 사기인지 진짜 취업공고인지 직접 골라보세요.
+            실제처럼 보이는 채용 메시지를 풀어보며 위험 신호를 익히고, 이어서 사기 검증 DB에서
+            의심 사례를 검색하거나 제보할 수 있습니다.
           </p>
           <div className="button-row">
             <Link className="primary-button" href="/campaign">
-              캠페인 시작
+              캠페인 문제 풀기
+            </Link>
+            <Link className="ghost-button dark" href="/db">
+              DB 바로가기
             </Link>
           </div>
         </div>

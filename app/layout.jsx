@@ -1,13 +1,13 @@
 import './globals.css';
 
 export const metadata = {
-  title: '청년 해외취업사기 방지 캠페인',
-  description: '실제 사례 기반 해외취업 문자 판별 캠페인',
+  title: '청년 해외취업 사기방지 캠페인',
+  description: '해외취업 사기 위험 신호를 퀴즈로 익히고 의심 사례를 검증 DB에서 확인하는 캠페인 서비스',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko">
+    <html lang="ko" data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );
