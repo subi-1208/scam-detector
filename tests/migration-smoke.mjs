@@ -15,11 +15,7 @@ const db = readRoute('db');
 const home = readFileSync(join(root, 'app', 'page.jsx'), 'utf8');
 const styles = readFileSync(join(root, 'app', 'globals.css'), 'utf8');
 
-assert.match(campaign, /이제 실제 사기 방지를 한번 경험해보세요/);
-assert.match(campaign, /href="\/db"/);
-assert.match(campaign, /onTouchStart/);
-assert.match(campaign, /onTouchEnd/);
-assert.match(campaign, /mobile-campaign-active/);
+assert.match(campaign, /src="\/campaign\.html"/);
 assert.match(styles, /max-width:\s*640px[\s\S]*\.mobile-campaign-active:not\(\.campaign-started\) \.quiz-section/);
 assert.match(db, /해외취업 사기 검증 DB/);
 assert.match(db, /익명 제보/);
