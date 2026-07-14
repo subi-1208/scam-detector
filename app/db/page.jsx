@@ -94,6 +94,26 @@ function readCases() {
   }
 }
 
+async function loadSupabaseCases() {
+  const response = await fetch('/api/db/cases', { cache: 'no-store' });
+  if (!response.ok) return [];
+  const data = await response.json();
+  return Array.isArray(data.cases) ? data.cases : [];
+}
+
+async function saveSupabaseCase(entry) {
+  const response = await fetch('/api/db/cases', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(entry),
+  });
+
+  if (!response.ok) return null;
+
+  const data = await response.json();
+  return data.case || null;
+}
+
 export default function DbPage() {
   const [userCases, setUserCases] = useState([]);
   const [query, setQuery] = useState('');
@@ -101,7 +121,23 @@ export default function DbPage() {
   const [message, setMessage] = useState('');
 
   useEffect(() => {
-    setUserCases(readCases());
+    const localCases = readCases();
+    let isMounted = true;
+    setUserCases(localCases);
+
+    loadSupabaseCases()
+      .then((remoteCases) => {
+        if (isMounted && remoteCases.length) {
+          setUserCases([...remoteCases, ...localCases]);
+        }
+      })
+      .catch(() => {
+        if (isMounted) setUserCases(localCases);
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const cases = useMemo(() => [...userCases, ...seedCases], [userCases]);
@@ -125,13 +161,14 @@ export default function DbPage() {
     setActiveQuery(trimmed);
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const rawText = String(data.get('rawText') || '');
     const selectedFlags = data.getAll('flags');
     const risk = analyzeText(`${data.get('title')} ${rawText} ${data.get('salary')} ${data.get('contact')} ${selectedFlags.join(' ')}`);
-    const entry = {
+    let entry = {
       id: `user-${Date.now()}`,
       title: String(data.get('title') || '').trim(),
       rawText: rawText.trim(),
@@ -145,10 +182,24 @@ export default function DbPage() {
       source: '익명 제보',
       status: risk.score >= 55 ? 'Likely Scam' : 'Unverified',
     };
+    let storedRemotely = false;
+
+    try {
+      const remoteEntry = await saveSupabaseCase(entry);
+      if (remoteEntry) {
+        entry = remoteEntry;
+        storedRemotely = true;
+      }
+    } catch {
+      storedRemotely = false;
+    }
+
     const nextCases = [entry, ...userCases];
     setUserCases(nextCases);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextCases));
-    event.currentTarget.reset();
+    if (!storedRemotely) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextCases));
+    }
+    form.reset();
     setMessage('익명 제보가 브라우저에 저장되었습니다. 검색 DB에 바로 반영됩니다.');
   }
 
