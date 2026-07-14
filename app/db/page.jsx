@@ -5,39 +5,76 @@ import { useEffect, useMemo, useState } from 'react';
 
 const STORAGE_KEY = 'job-scam-db-user-cases';
 
+const searchTargets = [
+  '전체',
+  '메신저 ID/채널',
+  '전화번호',
+  '채용공고 링크',
+  '회사명/계정명',
+  '이메일/도메인',
+  '계좌/지갑 주소',
+];
+
 const seedCases = [
   {
     id: 'telegram-cambodia',
     title: '텔레그램으로만 연락하라는 캄보디아 상담직 공고',
-    rawText: '월 700만 원 보장, 숙소와 항공권 제공, 여권 사진 선제출 요구. 자세한 안내는 텔레그램으로만 진행.',
+    rawText:
+      '캄보디아 온라인 상담직 월 700만 원 보장. 숙소와 항공권 제공. 자세한 내용은 텔레그램으로만 안내하며 여권 사진을 먼저 요구했습니다.',
     country: '캄보디아',
     platform: '텔레그램',
     contact: '@job_fast_global',
     salary: '월 700만 원',
     reportCount: 18,
     riskScore: 94,
-    redFlags: ['고수익 보장', '메신저 단독 연락', '여권 사진 요구', '회사 정보 없음'],
-    source: '사용자 제보 + 기사 패턴',
+    redFlags: ['메신저 단독 연락', '고수익 보장', '여권 사진 요구', '회사 정보 없음'],
+    source: '사용자 신고 + 외부 기사 확인',
     status: 'Confirmed Scam',
+    createdAt: '2026-06-01T09:30:00+09:00',
+    views: 3952,
+    identifiers: ['@job_fast_global', 'telegram.me/job_fast_global'],
   },
   {
-    id: 'visa-fee',
-    title: '비자 발급비를 개인 계좌로 먼저 요구한 리조트 채용',
-    rawText: '면접 없이 합격 안내 후 비자 발급비 35만 원을 오늘까지 개인 계좌로 입금하라고 요구.',
+    id: 'openchat-visa-fee',
+    title: '비자 발급비를 개인 계좌로 먼저 요구한 태국 리조트 채용',
+    rawText:
+      '면접 없이 합격 안내 후 비자 발급비 35만 원을 오늘까지 개인 계좌로 입금해야 항공권을 발권할 수 있다고 안내했습니다.',
     country: '태국',
-    platform: '카카오톡',
-    contact: '회사명 미공개',
+    platform: '카카오톡 오픈채팅',
+    contact: 'open.kakao.com/o/sea-job-visa',
     salary: '월 420만 원',
     reportCount: 9,
     riskScore: 84,
     redFlags: ['선입금 요구', '개인 계좌 입금', '빠른 출국 압박'],
-    source: '사용자 제보',
+    source: '사용자 신고',
     status: 'Likely Scam',
+    createdAt: '2026-05-19T15:50:00+09:00',
+    views: 1288,
+    identifiers: ['open.kakao.com/o/sea-job-visa', 'sea-job-visa'],
+  },
+  {
+    id: 'phone-similar',
+    title: '동남아 고객센터 채용 문자에 반복 사용된 전화번호',
+    rawText:
+      '070-4198-4780 번호로 월 600만 원 해외 고객센터 채용 문자가 반복 발송되었고, 텔레그램 이동을 요구했습니다.',
+    country: '기타',
+    platform: 'SMS',
+    contact: '070-4198-4780',
+    salary: '월 600만 원',
+    reportCount: 14,
+    riskScore: 88,
+    redFlags: ['반복 신고 번호', '메신저 이동 요구', '고수익 보장'],
+    source: '사용자 신고',
+    status: 'Likely Scam',
+    createdAt: '2026-07-08T17:44:00+09:00',
+    views: 3952,
+    identifiers: ['070-4198-4780', '07041984780'],
   },
   {
     id: 'official-process',
     title: '공식 채용 페이지와 계약서 확인이 가능한 해외 고객지원 공고',
-    rawText: '법인 주소, 공고 번호, 회사 메일, 근로계약서 초안, 비자 절차 안내가 모두 제공됨. 선입금 요구 없음.',
+    rawText:
+      '법인 주소, 공고 번호, 회사 메일, 근로계약서 초안, 비자 절차 안내가 모두 제공되었고 선입금 요구는 없었습니다.',
     country: '베트남',
     platform: '공식 채용 페이지',
     contact: 'hr@example-company.com',
@@ -47,16 +84,10 @@ const seedCases = [
     redFlags: ['공식 경로 확인', '계약서 확인'],
     source: '공식 채용 페이지',
     status: 'Safe/Official',
+    createdAt: '2026-04-25T10:00:00+09:00',
+    views: 431,
+    identifiers: ['hr@example-company.com', 'example-company.com'],
   },
-];
-
-const rules = [
-  ['고수익 보장', 22, /(700|고수익|고액|월\s*[5-9]\d{2}|보장)/i],
-  ['메신저 단독 연락', 18, /(텔레그램|오픈채팅|카카오|DM|인스타|telegram|whatsapp)/i],
-  ['개인정보 선제출 요구', 26, /(여권|신분증|계좌|주민등록|위치|사진)/i],
-  ['선입금 또는 보증금 요구', 28, /(선입금|보증금|비자비|발급비|교육비|입금|수수료)/i],
-  ['빠른 출국 압박', 14, /(오늘|마감|바로 출국|즉시|급하게|합격 취소)/i],
-  ['회사 정보 부족', 18, /(회사명 미공개|주소 없음|공식.*없|계약서.*나중)/i],
 ];
 
 const statusClassMap = {
@@ -66,24 +97,67 @@ const statusClassMap = {
   'Safe/Official': 'safe',
 };
 
-function analyzeText(text) {
-  const matched = rules.filter(([, , pattern]) => pattern.test(text));
+const riskRules = [
+  ['고수익 보장', 22, /(월\s*[5-9]\d{2}|월\s*700|고수익|고액|보장)/i],
+  ['폐쇄형 메신저 유도', 18, /(텔레그램|오픈채팅|카카오|DM|인스타|telegram|whatsapp|line|wechat)/i],
+  ['개인정보 제출 요구', 26, /(여권|신분증|주민등록|계좌|얼굴\s*사진|사진\s*제출)/i],
+  ['선입금/수수료 요구', 28, /(선입금|보증금|비자비|발급비|교육비|수수료|입금|충전금)/i],
+  ['빠른 출국 압박', 14, /(오늘|마감|바로\s*출국|즉시|급하게|합격\s*취소)/i],
+  ['회사 정보 부족', 18, /(회사명\s*미공개|주소\s*없음|공식\s*홈페이지\s*없음|계약서\s*추후)/i],
+];
+
+function normalize(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/[^\p{L}\p{N}@._:/-]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function compact(text) {
+  return normalize(text).replace(/[\s-]/g, '');
+}
+
+function analyzeInput(value) {
+  const matched = riskRules.filter(([, , pattern]) => pattern.test(value));
   return {
     score: Math.min(100, matched.reduce((sum, [, weight]) => sum + weight, 0)),
     flags: matched.map(([label]) => label),
   };
 }
 
-function normalize(text) {
-  return String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+function getSearchText(item) {
+  return [
+    item.title,
+    item.rawText,
+    item.country,
+    item.platform,
+    item.contact,
+    item.salary,
+    item.source,
+    item.status,
+    ...(item.identifiers || []),
+    ...(item.redFlags || []),
+  ].join(' ');
 }
 
-function matches(item, query) {
-  const haystack = normalize([item.title, item.rawText, item.country, item.platform, item.contact, item.salary, item.redFlags.join(' ')].join(' '));
-  return normalize(query)
-    .split(' ')
-    .filter(Boolean)
-    .some((token) => haystack.includes(token));
+function matchesCase(item, query) {
+  const text = normalize(getSearchText(item));
+  const tightText = compact(getSearchText(item));
+  const tokens = normalize(query).split(' ').filter(Boolean);
+  const tightQuery = compact(query);
+
+  return tokens.some((token) => text.includes(token)) || (tightQuery.length >= 4 && tightText.includes(tightQuery));
+}
+
+function getMatchedField(item, query) {
+  const tightQuery = compact(query);
+  if ((item.identifiers || []).some((value) => compact(value).includes(tightQuery))) return '식별자 일치';
+  if (compact(item.contact).includes(tightQuery)) return '연락처 일치';
+  if (compact(item.title).includes(tightQuery)) return '공고 제목 일치';
+  if (compact(item.rawText).includes(tightQuery)) return '공고 내용 일치';
+  return '유사 키워드 일치';
 }
 
 function readCases() {
@@ -114,11 +188,24 @@ async function saveSupabaseCase(entry) {
   return data.case || null;
 }
 
+function formatDate(value) {
+  if (!value) return '등록일 미상';
+  return new Intl.DateTimeFormat('ko-KR', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(value));
+}
+
 export default function DbPage() {
   const [userCases, setUserCases] = useState([]);
   const [query, setQuery] = useState('');
+  const [target, setTarget] = useState(searchTargets[0]);
   const [activeQuery, setActiveQuery] = useState('');
   const [message, setMessage] = useState('');
+  const [openCaseId, setOpenCaseId] = useState(null);
 
   useEffect(() => {
     const localCases = readCases();
@@ -127,9 +214,7 @@ export default function DbPage() {
 
     loadSupabaseCases()
       .then((remoteCases) => {
-        if (isMounted && remoteCases.length) {
-          setUserCases([...remoteCases, ...localCases]);
-        }
+        if (isMounted && remoteCases.length) setUserCases([...remoteCases, ...localCases]);
       })
       .catch(() => {
         if (isMounted) setUserCases(localCases);
@@ -142,23 +227,26 @@ export default function DbPage() {
 
   const cases = useMemo(() => [...userCases, ...seedCases], [userCases]);
   const matchedCases = useMemo(() => {
-    if (!activeQuery) return cases;
-    return cases.filter((item) => matches(item, activeQuery)).sort((a, b) => b.riskScore - a.riskScore);
+    if (!activeQuery) return [];
+    return cases
+      .filter((item) => matchesCase(item, activeQuery))
+      .sort((a, b) => b.riskScore - a.riskScore || b.reportCount - a.reportCount);
   }, [activeQuery, cases]);
-  const analysis = useMemo(() => {
-    const direct = analyzeText(activeQuery);
-    const score = activeQuery ? Math.max(direct.score, ...matchedCases.map((item) => Math.max(0, item.riskScore - 8)), 0) : 0;
-    return {
-      score,
-      flags: [...new Set([...direct.flags, ...matchedCases.flatMap((item) => (activeQuery ? item.redFlags : []))])],
-    };
-  }, [activeQuery, matchedCases]);
+
+  const inputAnalysis = useMemo(() => analyzeInput(activeQuery), [activeQuery]);
+  const topRisk = matchedCases.length ? Math.max(...matchedCases.map((item) => item.riskScore)) : inputAnalysis.score;
+  const resultState = activeQuery
+    ? matchedCases.length
+      ? 'DB에 등록된 유사 사례가 있습니다.'
+      : '아직 DB에 같은 식별자가 등록되어 있지 않습니다.'
+    : '메신저 ID, 전화번호, 공고 링크를 검색해보세요.';
 
   function handleSearch(nextQuery = query) {
     const trimmed = nextQuery.trim();
     if (!trimmed) return;
     setQuery(trimmed);
     setActiveQuery(trimmed);
+    setOpenCaseId(null);
   }
 
   async function handleSubmit(event) {
@@ -167,7 +255,7 @@ export default function DbPage() {
     const data = new FormData(form);
     const rawText = String(data.get('rawText') || '');
     const selectedFlags = data.getAll('flags');
-    const risk = analyzeText(`${data.get('title')} ${rawText} ${data.get('salary')} ${data.get('contact')} ${selectedFlags.join(' ')}`);
+    const risk = analyzeInput(`${data.get('title')} ${rawText} ${data.get('salary')} ${data.get('contact')} ${selectedFlags.join(' ')}`);
     let entry = {
       id: `user-${Date.now()}`,
       title: String(data.get('title') || '').trim(),
@@ -181,6 +269,9 @@ export default function DbPage() {
       redFlags: [...new Set([...selectedFlags, ...risk.flags])],
       source: '익명 제보',
       status: risk.score >= 55 ? 'Likely Scam' : 'Unverified',
+      createdAt: new Date().toISOString(),
+      views: 0,
+      identifiers: [String(data.get('contact') || '').trim()].filter(Boolean),
     };
     let storedRemotely = false;
 
@@ -196,58 +287,67 @@ export default function DbPage() {
 
     const nextCases = [entry, ...userCases];
     setUserCases(nextCases);
-    if (!storedRemotely) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextCases));
-    }
+    if (!storedRemotely) localStorage.setItem(STORAGE_KEY, JSON.stringify(nextCases));
     form.reset();
-    setMessage('익명 제보가 브라우저에 저장되었습니다. 검색 DB에 바로 반영됩니다.');
+    setMessage('익명 제보가 DB에 등록되었습니다. 같은 식별자를 검색하면 결과에 반영됩니다.');
   }
 
   return (
-    <main className="db-shell">
+    <main className="db-shell db-lookup">
       <header className="site-topbar">
         <Link className="brand" href="/">
-          <span className="brand-mark">DB</span>
-          해외취업 사기 검증 DB
+          <span className="brand-mark">SAFE</span>
+          청년 해외취업 사기예방 DB
         </Link>
         <nav aria-label="DB 메뉴">
-          <Link href="/campaign">캠페인</Link>
-          <a href="#search">검색</a>
-          <a href="#report">익명 제보</a>
+          <a href="#search">DB 검색</a>
+          <a href="#results">검색 결과</a>
+          <a href="#report">신고 등록</a>
+          <Link className="nav-campaign-button" href="/campaign">
+            캠페인 보기
+          </Link>
         </nav>
       </header>
 
       <section className="db-hero" id="search">
         <div className="db-hero-inner">
           <div>
-            <p className="eyeline">검증 경험 도구</p>
-            <h1>해외취업 사기 검증 DB</h1>
+            <p className="eyeline">사용자 신고 기반 조회 DB</p>
+            <h1>메신저 ID, 전화번호, 공고 링크를 검색하세요</h1>
             <p>
-              문자, 회사명, 계정명, 국가명, 제안 조건을 검색해 비슷한 신고 사례와 위험 신호를 확인하세요.
-              이 DB는 캠페인 체험을 실제 확인 행동으로 이어주기 위한 교육용 프로토타입입니다.
+              이곳은 문장이 수상한지 감으로 판단하는 분석기가 아니라, 이미 신고된 해외취업 제안과 같은 식별자가 있는지
+              확인하는 검색 DB입니다. 텔레그램 ID, 카카오 오픈채팅 링크, 전화번호, 채용공고 URL, 회사명이나 계정명을 입력하면
+              등록된 사례와 위험도를 보여줍니다.
             </p>
           </div>
+
           <form
-            className="search-panel"
+            className="search-panel database-search"
             onSubmit={(event) => {
               event.preventDefault();
               handleSearch();
             }}
           >
-            <label htmlFor="searchInput">의심되는 문구를 입력하세요</label>
+            <label htmlFor="targetInput">검색 대상</label>
+            <select id="targetInput" value={target} onChange={(event) => setTarget(event.target.value)}>
+              {searchTargets.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
+            </select>
+            <label htmlFor="searchInput">식별자 또는 공고 링크</label>
             <div className="search-row">
               <input
                 id="searchInput"
                 type="search"
-                placeholder="예: 캄보디아 텔레그램 월 700 여권"
+                placeholder="예: @job_fast_global, 070-4198-4780, open.kakao.com/o/..., 채용공고 URL"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 required
               />
-              <button type="submit">검색</button>
+              <button type="submit">DB 검색</button>
             </div>
             <div className="quick-tags">
-              {['캄보디아 텔레그램', '비자비 선입금', '여권 사진 제출', '월 700 보장'].map((tag) => (
+              {['@job_fast_global', '070-4198-4780', 'open.kakao.com/o/sea-job-visa', 'hr@example-company.com'].map((tag) => (
                 <button key={tag} type="button" onClick={() => handleSearch(tag)}>
                   {tag}
                 </button>
@@ -264,47 +364,55 @@ export default function DbPage() {
         </article>
         <article className="stat-card">
           <strong>{cases.reduce((sum, item) => sum + item.reportCount, 0)}</strong>
-          <span>누적 제보</span>
+          <span>누적 신고</span>
         </article>
         <article className="stat-card">
           <strong>{cases.filter((item) => item.status === 'Confirmed Scam').length}</strong>
           <span>확인된 사기</span>
         </article>
         <article className="stat-card">
-          <strong>{analysis.score}</strong>
-          <span>현재 위험도</span>
+          <strong>{activeQuery ? matchedCases.length : 0}</strong>
+          <span>검색 일치</span>
         </article>
       </section>
 
-      <section className="db-section">
+      <section className="db-section" id="results">
         <div className="section-inner results-layout">
           <div className="section-title">
             <h2>검색 결과</h2>
             <p>
               {activeQuery
-                ? `"${activeQuery}"와 관련된 사례 ${matchedCases.length}건입니다.`
-                : '검색어를 입력하면 유사 제보와 위험 신호를 보여줍니다.'}
+                ? `"${activeQuery}" 조회 결과입니다. 결과는 신고 DB와 식별자 유사도를 기준으로 표시됩니다.`
+                : '검색 전에는 최근 등록 사례만 참고용으로 보여주지 않습니다. 먼저 식별자나 링크를 검색하세요.'}
             </p>
           </div>
 
-          <div className="analysis-card">
+          <div className="analysis-card db-result-summary">
             <div>
-              <p className="eyeline">즉시 분석</p>
-              <h3>{activeQuery ? (analysis.score >= 60 ? '주의가 필요한 제안입니다' : '추가 확인이 필요합니다') : '아직 분석 전입니다'}</h3>
+              <p className="eyeline">{target}</p>
+              <h3>{resultState}</h3>
+              <p>
+                {matchedCases.length
+                  ? '등록된 글을 열어 신고 수, 작성일, 근거, 원문 요약을 확인하세요.'
+                  : 'DB 미등록은 안전하다는 뜻이 아닙니다. 회사 공식 사이트, 계약서, 비자 절차, 선입금 요구 여부를 추가 확인하세요.'}
+              </p>
             </div>
             <div className="risk-score">
-              <strong>{analysis.score}</strong>
+              <strong>{topRisk}</strong>
               <span>/100</span>
             </div>
             <div className="meter">
-              <span style={{ width: `${analysis.score}%` }} />
+              <span style={{ width: `${topRisk}%` }} />
             </div>
             <ul className="flag-list">
-              {(analysis.flags.length ? analysis.flags : ['검색어를 입력하면 고수익 보장, 메신저 유도, 선입금 요구 같은 위험 신호를 찾습니다.']).map(
-                (flag) => (
-                  <li key={flag}>{flag}</li>
-                ),
-              )}
+              {(matchedCases.length
+                ? [...new Set(matchedCases.flatMap((item) => item.redFlags || []))]
+                : inputAnalysis.flags.length
+                  ? inputAnalysis.flags
+                  : ['등록 사례가 없으면 신고 등록 또는 공식 기관 확인을 권장합니다.']
+              ).map((flag) => (
+                <li key={flag}>{flag}</li>
+              ))}
             </ul>
           </div>
 
@@ -312,35 +420,72 @@ export default function DbPage() {
             {matchedCases.length ? (
               matchedCases.map((item) => (
                 <article className="case-card" key={item.id}>
-                  <div className="case-topline">
+                  <button
+                    className="case-summary-button"
+                    type="button"
+                    onClick={() => setOpenCaseId(openCaseId === item.id ? null : item.id)}
+                  >
                     <span className={`status ${statusClassMap[item.status] || 'unverified'}`}>{item.status}</span>
+                    <span>{getMatchedField(item, activeQuery)}</span>
                     <strong>위험도 {item.riskScore}/100</strong>
-                  </div>
+                  </button>
                   <h3>{item.title}</h3>
-                  <p>{item.rawText}</p>
+                  <div className="case-meta">
+                    <span>{item.country} · {item.platform}</span>
+                    <span>신고 {item.reportCount}건 · 조회 {Number(item.views || 0).toLocaleString('ko-KR')}회</span>
+                  </div>
                   <div className="red-flags">
-                    {item.redFlags.map((flag) => (
+                    {(item.redFlags || []).map((flag) => (
                       <span key={flag}>{flag}</span>
                     ))}
                   </div>
-                  <div className="case-meta">
-                    <span>
-                      {item.country} · {item.platform}
-                    </span>
-                    <span>제보 {item.reportCount}건</span>
-                  </div>
-                  <div className="case-meta">
-                    <span>{item.contact}</span>
-                    <span>{item.source}</span>
-                  </div>
+                  {openCaseId === item.id && (
+                    <div className="case-detail">
+                      <dl className="detail-grid">
+                        <div>
+                          <dt>등록 식별자</dt>
+                          <dd>{item.contact}</dd>
+                        </div>
+                        <div>
+                          <dt>작성일</dt>
+                          <dd>{formatDate(item.createdAt)}</dd>
+                        </div>
+                        <div>
+                          <dt>출처</dt>
+                          <dd>{item.source}</dd>
+                        </div>
+                        <div>
+                          <dt>제시 급여</dt>
+                          <dd>{item.salary}</dd>
+                        </div>
+                      </dl>
+                      <p>{item.rawText}</p>
+                      <div className="similar-cases">
+                        <strong>최근 유사 식별자</strong>
+                        {(item.identifiers || [item.contact]).map((value) => (
+                          <button key={value} type="button" onClick={() => handleSearch(value)}>
+                            {value}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </article>
               ))
             ) : (
-              <article className="case-card">
-                <span className="status">No Match</span>
-                <h3>아직 유사 사례가 없습니다.</h3>
-                <p>받은 메시지를 익명 제보로 남기면 다음 사용자가 비슷한 위험을 더 빨리 알아차릴 수 있습니다.</p>
-              </article>
+              activeQuery && (
+                <article className="case-card no-match-card">
+                  <span className="status unverified">No Match</span>
+                  <h3>아직 같은 식별자가 등록되어 있지 않습니다.</h3>
+                  <p>
+                    이 결과는 “안전” 판정이 아닙니다. 받은 공고 링크나 메신저 ID를 익명으로 등록하면 다음 사용자가 같은 제안을
+                    검색했을 때 바로 확인할 수 있습니다.
+                  </p>
+                  <a className="submit-button inline-action" href="#report">
+                    이 사례 신고 등록하기
+                  </a>
+                </article>
+              )
             )}
           </div>
         </div>
@@ -349,8 +494,11 @@ export default function DbPage() {
       <section className="report-section" id="report">
         <div className="section-inner">
           <div className="section-title">
-            <h2>익명 제보</h2>
-            <p>개인 실명, 여권 번호, 주민등록번호, 전화번호는 지우고 제보하세요. 이 프로토타입은 브라우저에만 저장합니다.</p>
+            <h2>신고 등록</h2>
+            <p>
+              검색되지 않는 메신저 ID, 전화번호, 공고 링크를 익명으로 등록하세요. 개인정보는 지우고, 다른 사용자가 검색할 수
+              있는 식별자와 핵심 내용만 남기는 방식입니다.
+            </p>
           </div>
         </div>
         <form className="report-form" onSubmit={handleSubmit}>
@@ -370,14 +518,14 @@ export default function DbPage() {
             <label>
               플랫폼
               <select name="platform">
-                {['SMS', '카카오톡', '텔레그램', '인스타그램', '구인 사이트', '기타'].map((item) => (
+                {['텔레그램', '카카오톡 오픈채팅', 'SMS', '인스타그램 DM', '구인 사이트', '공식 채용 페이지', '기타'].map((item) => (
                   <option key={item}>{item}</option>
                 ))}
               </select>
             </label>
             <label>
-              계정명 또는 회사명
-              <input name="contact" type="text" placeholder="예: @job_fast_global, 회사명 미공개" />
+              검색될 식별자
+              <input name="contact" type="text" placeholder="예: @job_fast_global, 전화번호, 공고 링크" required />
             </label>
             <label>
               제시 급여
@@ -385,10 +533,10 @@ export default function DbPage() {
             </label>
           </div>
           <label className="wide-label">
-            원문 요약
-            <textarea name="rawText" placeholder="받은 문자나 DM 내용을 개인정보 없이 붙여넣으세요." required />
+            공고/메시지 요약
+            <textarea name="rawText" placeholder="받은 문자, DM, 공고 내용을 개인정보 없이 붙여넣으세요." required />
           </label>
-          <fieldset>
+          <fieldset className="risk-options">
             <legend>위험 요소 선택</legend>
             {['고수익 보장', '메신저 단독 연락', '회사 정보 없음', '여권/신분증 제출 요구', '선입금 요구', '빠른 출국 압박'].map((flag) => (
               <label key={flag}>
@@ -397,7 +545,7 @@ export default function DbPage() {
             ))}
           </fieldset>
           <button className="submit-button" type="submit">
-            익명 제보 등록
+            익명으로 DB에 등록하기
           </button>
           {message && (
             <p className="form-message" role="status">
@@ -407,7 +555,10 @@ export default function DbPage() {
         </form>
       </section>
 
-      <footer>이 DB는 교육용 프로토타입입니다. 실제 신고는 경찰, 고용노동부, 대사관 등 공식 기관 안내를 따르세요.</footer>
+      <footer>
+        이 DB는 신고 기반 예방용 검색 서비스입니다. 실제 피해나 긴급 상황은 경찰, 고용노동부, 외교부, 대사관 등 공식 기관에
+        신고하세요.
+      </footer>
     </main>
   );
 }

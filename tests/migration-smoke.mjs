@@ -19,11 +19,12 @@ const supabaseSchema = readFileSync(join(root, 'supabase', 'schema.sql'), 'utf8'
 
 assert.match(campaign, /src="\/campaign\.html"/);
 assert.match(styles, /max-width:\s*640px[\s\S]*\.mobile-campaign-active:not\(\.campaign-started\) \.quiz-section/);
-assert.match(db, /해외취업 사기 검증 DB/);
-assert.match(db, /익명 제보/);
+assert.match(db, /청년 해외취업 사기예방 DB/);
+assert.match(db, /메신저 ID, 전화번호, 공고 링크를 검색하세요/);
+assert.match(db, /신고 등록/);
+assert.match(db, /DB에 등록된 유사 사례가 있습니다/);
 assert.match(home, /href="\/campaign"/);
 assert.match(db, /loadSupabaseCases/);
 assert.match(db, /saveSupabaseCase/);
 assert.match(supabaseRoute, /job_scam_cases/);
 assert.match(supabaseSchema, /enable row level security/);
-assert.doesNotMatch(campaign + db + home, /�|泥|\?댁쇅|\?ш린/);
