@@ -296,7 +296,10 @@ export default function DbPage() {
     <main className="db-shell db-lookup">
       <header className="site-topbar">
         <Link className="brand" href="/">
-          <span className="brand-mark">SAFE</span>
+          <span className="brand-home-icon" aria-hidden="true">
+            <span />
+          </span>
+          <span className="sr-only">홈으로 이동</span>
           청년 해외취업 사기예방 DB
         </Link>
         <nav aria-label="DB 메뉴">
