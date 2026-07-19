@@ -14,3 +14,4 @@ assert.equal(
 );
 assert.match(campaignRoute, /src=["']\/campaign\.html["']/);
 assert.doesNotMatch(campaignRoute, /const questions\s*=/);
+assert.match(sourceCampaign, /START를 누르면 시작됩니다/);
