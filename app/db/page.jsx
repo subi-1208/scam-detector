@@ -235,6 +235,12 @@ export default function DbPage() {
 
   const inputAnalysis = useMemo(() => analyzeInput(activeQuery), [activeQuery]);
   const topRisk = matchedCases.length ? Math.max(...matchedCases.map((item) => item.riskScore)) : inputAnalysis.score;
+  const inputRiskTitle =
+    inputAnalysis.score >= 70
+      ? '주의가 필요한 제안입니다'
+      : inputAnalysis.score >= 35
+        ? '추가 확인이 필요한 제안입니다'
+        : '자동 감지된 위험 표현은 적습니다';
   const resultState = activeQuery
     ? matchedCases.length
       ? 'DB에 등록된 유사 사례가 있습니다.'
@@ -418,6 +424,37 @@ export default function DbPage() {
               ))}
             </ul>
           </div>
+
+          {activeQuery && (
+            <div className="analysis-card input-risk-card">
+              <div>
+                <p className="eyeline">입력 내용 위험도 분석</p>
+                <h3>{inputRiskTitle}</h3>
+                <p>
+                  DB 미등록이어도 입력한 공고문/문자 자체의 위험 표현을 분석합니다. 고수익 보장, 메신저 유도,
+                  여권/신분증 요구, 선입금/수수료, 빠른 출국 압박, 회사 정보 부족 표현을 기준으로 참고 점수를 계산합니다.
+                </p>
+              </div>
+              <div className="risk-score">
+                <strong>{inputAnalysis.score}</strong>
+                <span>/100</span>
+              </div>
+              <div className="meter">
+                <span style={{ width: `${inputAnalysis.score}%` }} />
+              </div>
+              <div className="detected-risk-list">
+                <strong>감지된 위험 표현</strong>
+                <ul className="flag-list">
+                  {(inputAnalysis.flags.length
+                    ? inputAnalysis.flags
+                    : ['위험 표현이 자동 감지되지 않았습니다. DB 미등록이나 낮은 점수는 안전 판정이 아닙니다.']
+                  ).map((flag) => (
+                    <li key={flag}>{flag}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
 
           <div className="case-list">
             {matchedCases.length ? (

@@ -734,6 +734,22 @@ textarea {
   line-height: 1.6;
 }
 
+.input-risk-card p {
+  margin: 8px 0 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.detected-risk-list {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.detected-risk-list strong {
+  color: #0f172a;
+}
+
 .case-card {
   display: grid;
   gap: 12px;
